@@ -243,6 +243,48 @@ FontDropdown = ThemeTab:Dropdown({
         FontDropdown:Unlock()
     end
 })
+local SearchTab = Window:Tab({
+    Title = "Script Search",
+    Icon = getmaterialicon("search"), -- optional
+})
+SearchTab:Button({
+    Title = "Infinite Yield",
+    Icon = if (isfolder("infiniteyield") and isfolder("infiniteyield/assets") and isfile("infiniteyield/assets/logo.png")) then getcustomasset("infiniteyield/assets/logo.png") else getmaterialicon("code"), --get icon from inf yield's own asset folder but fallback if asset doesnt exist (most likely cause infinite yield hasnt been ran before)
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))()
+    end
+})
+SearchTab:Divider()
+SearchTab:Button({
+    Title = "Add Favorite",
+    Icon = getmaterialicon("bookmark-add"),
+    Callback = nofunc,
+    Locked = true,
+    LockedTitle = "Quick access scripts are planned to be added"
+})
+SearchTab:Button({
+    Title = "View Favorites",
+    Icon = getmaterialicon("bookmark"),
+    Callback = nofunc,
+    Locked = true,
+    LockedTitle = "Quick access scripts are planned to be added"
+})
+SearchTab:Divider()
+local searchquery = ""
+SearchTab:Input({
+    Title = "Query",
+    Icon = getmaterialicon("search"),
+    Callback = function(text)
+        searchquery = text
+    end
+})
+SearchTab:Button({
+    Title = "Search",
+    Icon = getmaterialicon("search-insights"),
+    Callback = function()
+        print("search clicked")
+    end
+})
 local LogsTab = ConfigSection:Tab({
     Title = "Console",
     Desc = "Console logs", -- optional
