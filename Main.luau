@@ -243,7 +243,7 @@ FontDropdown = ThemeTab:Dropdown({
         FontDropdown:Unlock()
     end
 })
-local ThemeTab = ConfigSection:Tab({
+local SearchTab = ConfigSection:Tab({
     Title = "Script Search",
     Desc = "Search for scripts from a selected provider", -- optional
     Icon = getmaterialicon("search"),
@@ -333,3 +333,15 @@ SearchTab:Button({
 
 Window:Divider()
 
+local DebugTab = Window:Tab({
+    Title = "Debug",
+    Icon = getmaterialicon("adb"),
+    IconThemed = true, -- use theme colors. optional
+    ShowTabTitle = true, -- show title inside tab. optional
+    Border = false, -- add border around tab. optional
+    CustomEmptyPage = { -- custom empty page when no elements are added to the tab. optional
+        Icon = getmaterialicon("usb-off"), -- icon for empty page. optional
+        Title = "Nothing's here. Check if your debug is on.", -- title for empty page. optional
+        Desc = "To enable debug, create a file in your executor's root workspace folder named <b>korutils.debug</b>.\nWondering what's in here? There's content for developers, experimental features not fully polished, and extra features not fully fit for common use.", -- description for empty page. optional
+        },
+})
