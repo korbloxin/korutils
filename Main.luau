@@ -1,3 +1,5 @@
+print("lol new version!!")
+
 local errorcount = 0
 local function serv(servName:string)
     return game:GetService(servName)
