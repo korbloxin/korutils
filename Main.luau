@@ -330,62 +330,6 @@ SearchTab:Button({
         print("search clicked")
     end
 })
-local LogsTab = ConfigSection:Tab({
-    Title = "Console",
-    Desc = "Console logs", -- optional
-    Icon = getmaterialicon("terminal"),
-    IconThemed = true, -- use theme colors. optional
-    ShowTabTitle = true, -- show title inside tab. optional
-    Border = false, -- add border around tab. optional
-})
-local Logs = {}
-local EmptyLogsMessage = "Nothing here but a completely clean log. If you're expecting something, check if your freezing is on."
-local RobloxLogsSection = LogsTab:Section({
-    Title = "Roblox Logs",
-    Icon = "rbxassetid://10086464520",
-    IconThemed = true
-})
-local FreezeRobloxLogs = LogsTab:Toggle({
-    Title = "Freeze Logging"
-})
-local RobloxConsoleLogs = nil
-RobloxLogsSection:Button({
-    Title = "Clear Log",
-    Icon = getmaterialicon("clear-all"),
-    Callback = function()
-        RobloxConsoleLogs:SetCode(EmptyLogsMessage)
-    end
-})
-RobloxLogsSection:Button({
-    Title = "Save Log",
-    Icon = getmaterialicon("file-save"),
-    Callback = function()
-        
-    end
-})
-RobloxConsoleLogs = LogsTab:Code({
-    Title = "Roblox Console Output",
-    Code = EmptyLogsMessage,
-    CodeSize = 18, 
-    CanCopied = true,
-    CodeTheme = { -- this is catpuccini mocha theme
-        numbers = Color3.fromHex("#FAB387"),
-        boolean = Color3.fromHex("#FAB387"),
-        operator = Color3.fromHex("#94E2D5"),
-        lua = Color3.fromHex("#CBA6F7"),
-        rbx = Color3.fromHex("#F38BA8"), -- def
-        str = Color3.fromHex("#A6E3A1"),
-        comment = Color3.fromHex("#9399B2"),
-        null = Color3.fromHex("#F38BA8"), -- nil
-        call = Color3.fromHex("#89B4FA"),
-        self_call = Color3.fromHex("#89B4FA"),
-        local_property = Color3.fromHex("#CBA6F7"),
-    },
-})
-local function InterperetLog(message, messageType, timestamp)
-    local InterperetedText = `[{os.date("%H:%M:%S", timestamp)} - {messageType.Name}] {message}` --timestamp is nil if through messageout so its safe either way
-    return InterperetedText
-end
 
 Window:Divider()
 
