@@ -243,10 +243,13 @@ FontDropdown = ThemeTab:Dropdown({
         FontDropdown:Unlock()
     end
 })
-local SearchTab = Window:Tab({
+local ThemeTab = ConfigSection:Tab({
     Title = "Script Search",
-    Icon = getmaterialicon("search"), -- optional
-    IconThemed = true
+    Desc = "Search for scripts from a selected provider", -- optional
+    Icon = getmaterialicon("search"),
+    IconThemed = true, -- use theme colors. optional
+    ShowTabTitle = true, -- show title inside tab. optional
+    Border = false, -- add border around tab. optional
 })
 local InfYieldButton = nil
 InfYieldButton = SearchTab:Button({
@@ -276,6 +279,42 @@ SearchTab:Button({
     LockedTitle = ""
 })
 SearchTab:Divider()
+local ScriptProviderDropdown = SearchTab:Dropdown({
+    Title = "Provider",
+    Values = {
+        {
+            Title = "Scriptblox",
+            Desc = "Default and usually the best",
+        },
+        {
+            Title = "Copy link",
+            Desc = "Copy the file link",
+            Icon = "copy",
+            Callback = function()
+                print("Clicked 'Copy link'")
+            end
+        },
+        {
+            Title = "Edit file",
+            Desc = "Allows you to edit the file",
+            Icon = "file-pen",
+            Callback = function()
+                print("Clicked 'Edit file'")
+            end
+        },
+        {
+            Type = "Divider",
+        },
+        {
+            Title = "Delete file",
+            Desc = "Permanently delete the file",
+            Icon = "trash",
+            Callback = function()
+                print("Clicked 'Delete file'")
+            end
+        },
+    }
+})
 local searchquery = ""
 SearchTab:Input({
     Title = "Query",
@@ -348,8 +387,5 @@ local function InterperetLog(message, messageType, timestamp)
     return InterperetedText
 end
 
-if RobloxConsoleLogs.Code == EmptyLogsMessage then
-        RobloxConsoleLogs:SetCode(InterperetedText)
-    else
-        RobloxConsoleLogs:SetCode(RobloxConsoleLogs.Code .. "\n" .. InterperetedText)
-    end
+Window:Divider()
+
