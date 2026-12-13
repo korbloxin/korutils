@@ -130,13 +130,6 @@ InfoTab:Paragraph({
     IconThemed = true,
     ImageSize = 24,
 })
-InfoTab:Paragraph({
-    Title = "Our Policy",
-    Image = getmaterialicon("policy"),
-    ImageSize = 24,
-    Color = Color3.fromHex("#0000FF"),
-    Desc = "If something not marked as bannable gets you banned, we'll add a warning. If it's something to do with your executor that causes the ban, we'll add a warning for that executor."
-})
 InfoTab:Button({
     Title = "Center Window",
     Icon = getmaterialicon("picture-in-picture-center"),
@@ -351,5 +344,50 @@ local DebugTab = Window:Tab({
 local function isDebug()
     return isfile("korutils.debug")
 end
+local function isDev()
+    return isfile("korutils.dev")
+end
 
 print(isDebug())
+
+if isDebug() then
+
+    WindUI:Notify({
+        Title = "Debug Active",
+        Content = "korutils.debug was detected in your workspace folder. This does not do anything by itself. If you didn't do this, you can simply ignore this or delete the file if you want to.",
+        Icon = getmaterialicon("adb"), -- lucide icon or "rbxassetid://". optional
+        Duration = 10, -- time in seconds. optional
+    })
+
+    local DeactivateDebugButton = nil
+    DeactivateDebugButton = DebugTab:Button({
+        Title = "Deactivate Debug",
+        Desc = "This will apply on script relaunch.",
+        LockedTitle = "Deactivated. Relaunch to apply.",
+        Callback = function()
+            delfile("korutils.debug")
+            DeactivateDebugButton:Lock()
+        end
+    })
+
+end
+
+if isDev() then
+    WindUI:Notify({
+        Title = "Dev",
+        Icon = "help", -- lucide icon or "rbxassetid://". optional
+        Duration = 3, -- time in seconds. optional
+    })
+    local DevTab = Window:Tab({
+        Title = "Developer",
+        Icon = getmaterialicon("help"),
+        IconThemed = true, -- use theme colors. optional
+        ShowTabTitle = true, -- show title inside tab. optional
+        Border = false, -- add border around tab. optional
+        CustomEmptyPage = { -- custom empty page when no elements are added to the tab. optional
+            Icon = getmaterialicon("help"), -- icon for empty page. optional
+            Title = "Dev is on but something glitched.", -- title for empty page. optional
+            Desc = "This tab wouldn't exist without dev on anyways. Try again.", -- description for empty page. optional
+        },
+    })
+end
