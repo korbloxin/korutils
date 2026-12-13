@@ -347,3 +347,9 @@ local DebugTab = Window:Tab({
         Desc = "Create a file in your executor's root workspace folder named <b>korutils.debug</b>.", -- description for empty page. optional
         },
 })
+
+local function isDebug()
+    return isfile("korutils.debug")
+end
+
+print(isDebug())
